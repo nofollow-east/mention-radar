@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mention Radar · Nofollow East Lab</title>
+<meta name="description" content="Track how often AI assistants mention your brand over time. Runs in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--k:#000501;--t:#36817F;--tint:#84cfcc;--l:rgba(255,255,255,.16);--dim:rgba(255,255,255,.62);--warn:#e08a5c;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:#fff;font:400 16px/1.5 Inter,system-ui,sans-serif;padding:0 max(16px,4vw)}
+.w{max-width:1100px;margin:0 auto;padding:48px 0 40px}
+.m{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t)}
+h1{font:900 clamp(32px,5.5vw,64px)/1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:12px 0}
+h2{font:900 clamp(20px,2.4vw,28px)/1.1 Archivo,Impact,sans-serif;font-stretch:125%;text-transform:uppercase;margin:34px 0 10px}
+p.lead{color:var(--dim);font-size:18px;max-width:680px;margin:0 0 24px}
+label{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+input[type=text],input[type=password],textarea{width:100%;font:400 15px Inter,sans-serif;color:#fff;background:transparent;border:1px solid var(--l);padding:11px 12px;border-radius:0}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two>div{min-width:0}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.prov{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+@media(max-width:900px){.prov{grid-template-columns:1fr 1fr}}@media(max-width:600px){.prov{grid-template-columns:1fr}}
+.prov>div{min-width:0}.pc{border:1px solid var(--l);padding:12px}.pc.on{border-color:var(--t)}.pc label{margin:10px 0 4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+button{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:none;border:1px solid var(--l);padding:12px 16px;cursor:pointer}
+button.p{background:#fff;color:var(--k);border-color:#fff}button:disabled{opacity:.5;cursor:wait}
+.warn{border:1px solid var(--warn);color:var(--warn);padding:10px 12px;font:500 12px/1.6 var(--mono);margin-top:12px}
+.cav{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}.cav li{font-size:13px;color:var(--dim);padding-left:16px;position:relative}.cav li:before{content:"";position:absolute;left:0;top:.65em;width:8px;height:1px;background:var(--warn)}
+.card{border:1px solid var(--l);padding:16px;background:#020807}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+@media(max-width:700px){.kpi{grid-template-columns:1fr}}
+.kpi .card b{display:block;font:900 clamp(28px,4vw,44px)/1 Archivo,Impact,sans-serif;font-stretch:125%;color:var(--tint)}
+.kpi .card span{font:500 11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+svg{width:100%;height:auto;display:block}svg text{font:500 11px "JetBrains Mono",monospace;fill:var(--dim)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:500 11px var(--mono);color:var(--dim)}.lg i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:540px}th,td{border:1px solid var(--l);padding:10px;font:500 12px var(--mono);text-align:left;vertical-align:top}th{color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.y{color:var(--tint)}.n{color:var(--warn)}
+.rw{display:grid;grid-template-columns:minmax(0,160px) 1fr 44px;gap:10px;align-items:center;font:500 12px var(--mono);margin-top:6px}
+.rw .b{height:14px;background:rgba(255,255,255,.08)}.rw .b i{display:block;height:100%;background:var(--tint)}.rw.me .b i{background:#fff}.rw em{font-style:normal;text-align:right}
+.dim{color:var(--dim);font-size:14px}.chip{display:inline-block;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--warn);color:var(--warn);padding:2px 8px}
+a{color:var(--tint)}footer{border-top:1px solid var(--l);margin-top:30px;padding-top:20px;font:500 12px var(--mono);color:var(--dim)}
+</style></head><body><div class="w">
+<div class="m">Nofollow East Lab · Tool</div>
+<h1>Mention radar</h1>
+<p class="lead">Check how often AI assistants name your brand, then check again next week. Each check is saved in your browser so you can watch the trend.</p>
+<div class="two"><div><label for="b" style="margin-top:0">Your brand (add aliases with commas)</label><input type="text" id="b" value="HubSpot, hubspot.com" autocomplete="off"></div><div><label for="c" style="margin-top:0">Competitors (comma separated)</label><input type="text" id="c" value="Salesforce, Pipedrive, Zoho" autocomplete="off"></div></div>
+<label for="q">Questions to track (one per line, up to 5)</label>
+<textarea id="q">best CRM for a small sales team
+what CRM do you recommend for startups
+easiest CRM to set up</textarea>
+<div class="m" style="margin-top:22px">Assistants (turn on the ones you have a key for)</div>
+<div class="prov" id="P"></div>
+<div class="warn" role="note">Keys stay in this page's memory and go only to each provider. They are never saved, even in your browser. Use restricted keys. Each check sends questions × assistants requests, so it costs a little each time.</div>
+<ul class="cav" id="cav"></ul>
+<div class="bar"><button class="p" id="run">Run a check</button><label style="margin:0;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="demo" checked> Demo mode (sample history, nothing saved)</label><span id="st" class="dim" role="status"></span></div>
+<div id="out" hidden>
+<div class="kpi"><div class="card"><b id="k1">0%</b><span>Answers naming you (latest)</span></div><div class="card"><b id="k2">0</b><span>Checks saved</span></div><div class="card"><b id="k3">–</b><span>Change since previous</span></div></div>
+<h2>Trend</h2><div class="card"><svg id="tr" viewBox="0 0 700 220" role="img" aria-label="Share of answers that mention your brand over time"></svg><div class="lg" id="lgd"></div></div>
+<h2>Latest check</h2><div class="tw"><table id="gr"></table></div>
+<h2>Who gets named instead</h2><div id="cm"></div>
+<div class="bar"><button id="ex">Export history</button><button id="im">Import history</button><button id="cl">Clear saved history</button><span class="dim" id="hs" role="status"></span></div>
+<input type="file" id="fi" accept="application/json" hidden>
+</div>
+<p class="dim" style="margin-top:26px">History is saved only in this browser. Clearing site data erases it, so export a copy now and then. AI answers vary from run to run, so look at the trend over several checks, not one. These are API results with web search on, which are close to but not the same as what people see in the consumer apps.</p>
+<footer>Part of the Nofollow East Lab · MIT license</footer></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=async(url,h,b)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||j.error||r.status);return j};
+const PR=[
+{id:'px',n:'Perplexity',m:'sonar',c:'#84cfcc',cav:'Perplexity searches the web on every answer.',run:async(k,m,q)=>{const j=await J('https://api.perplexity.ai/chat/completions',{Authorization:'Bearer '+k},{model:m,messages:[{role:'user',content:q}]});return j.choices[0].message.content}},
+{id:'oa',n:'ChatGPT (OpenAI)',m:'gpt-4.1',c:'#ffffff',cav:'OpenAI uses the web_search tool, and the model decides whether to search.',run:async(k,m,q)=>{const j=await J('https://api.openai.com/v1/responses',{Authorization:'Bearer '+k},{model:m,tools:[{type:'web_search'}],input:q});return(j.output||[]).flatMap(it=>it.content||[]).filter(c=>c.type==='output_text').map(c=>c.text).join('\n')}},
+{id:'an',n:'Claude (Anthropic)',m:'claude-sonnet-5-5',c:'#e0b878',cav:'Claude uses the web search tool, which your organization admin must enable in the Anthropic Console.',run:async(k,m,q)=>{const j=await J('https://api.anthropic.com/v1/messages',{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},{model:m,max_tokens:1500,tools:[{type:'web_search_20250305',name:'web_search',max_uses:3}],messages:[{role:'user',content:q}]});return(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')}},
+{id:'ge',n:'Gemini (Google)',m:'gemini-3.6-flash',c:'#e08a5c',cav:'Gemini uses grounding with Google Search. Check the model name if the call fails.',run:async(k,m,q)=>{const j=await J('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{'x-goog-api-key':k},{contents:[{parts:[{text:q}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')}}];
+$('#P').innerHTML=PR.map(p=>`<div class="pc" id="pc-${p.id}"><label style="margin:0;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0"><input type="checkbox" class="ck" data-id="${p.id}" ${p.id==='px'?'checked':''}><b>${p.n}</b></label><label for="k-${p.id}">API key</label><input type="password" id="k-${p.id}" autocomplete="off" placeholder="paste key"><label for="m-${p.id}">Model</label><input type="text" id="m-${p.id}" value="${p.m}"></div>`).join('');
+const cav=()=>{const on=PR.filter(p=>$('.ck[data-id='+p.id+']').checked);$('#cav').innerHTML=on.map(p=>'<li>'+esc(p.cav)+'</li>').join('')+(on.length?'<li>Model names change often and are editable. These calls follow each provider\'s documentation but have not been tested live. Try each with your own key.</li>':'')};
+document.querySelectorAll('.ck').forEach(c=>c.onchange=()=>{$('#pc-'+c.dataset.id).classList.toggle('on',c.checked);cav()});$('#pc-px').classList.add('on');cav();
+const KEY='nfe-mention-radar-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{checks:[]}}catch(e){return{checks:[]}}};
+let memOnly=false,MEM={checks:[]};
+const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){return false}};
+const parts=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+const rx=n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+const first=(t,names)=>{let b=-1;names.forEach(n=>{const i=t.search(rx(n));if(i>=0&&(b<0||i<b))b=i});return b};
+function analyse(text,brand,comps){const bi=first(text,brand),cs=comps.map(c=>({n:c,i:first(text,[c])})).filter(x=>x.i>=0);const order=[...(bi>=0?[{n:'__me',i:bi}]:[]),...cs].sort((a,b)=>a.i-b.i);return{m:bi>=0,rank:bi>=0?order.findIndex(x=>x.n==='__me')+1:0,c:cs.map(x=>x.n)}}
+function demoHistory(brand,comps,qs,sel){const out=[];const now=Date.now();for(let w=5;w>=0;w--){const rows=[];sel.forEach((p,pi)=>qs.forEach((q,qi)=>{const base=.25+.1*(5-w)+(pi===0?.15:0)-(pi===2?.1:0);const m=((w*7+pi*3+qi*5)%10)/10<base;rows.push({p:p.id,q,m,rank:m?1+((w+qi)%3):0,c:comps.filter((_,i)=>((w+pi+qi+i)%3)!==0)})}));out.push({t:now-w*7*864e5,rows})}return out}
+$('#run').onclick=async()=>{const brand=parts($('#b').value),comps=parts($('#c').value),qs=$('#q').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5),demo=$('#demo').checked;
+const sel=demo?PR:PR.filter(p=>$('.ck[data-id='+p.id+']').checked);if(!brand.length||!qs.length||!sel.length){$('#st').textContent='Add a brand, at least one question and one assistant.';return}
+if(!demo){const miss=sel.filter(p=>!$('#k-'+p.id).value.trim());if(miss.length){$('#st').textContent='Enter a key for: '+miss.map(p=>p.n).join(', ');return}}
+const b=$('#run');b.disabled=true;$('#st').textContent='Checking…';let errs=[];
+if(demo){await new Promise(z=>setTimeout(z,500));MEM={checks:demoHistory(brand,comps,qs,sel)};memOnly=true;show(MEM,sel,true);b.disabled=false;$('#st').textContent='Sample history. Nothing saved.';return}
+const rows=[];await Promise.all(qs.flatMap(q=>sel.map(async p=>{try{const t=await p.run($('#k-'+p.id).value.trim(),$('#m-'+p.id).value.trim(),q);const a=analyse(t,brand,comps);rows.push({p:p.id,q,m:a.m,rank:a.rank,c:a.c})}catch(e){errs.push(p.n+': '+String(e.message||e));rows.push({p:p.id,q,err:1})}})));
+const ok=rows.filter(r=>!r.err);if(!ok.length){$('#st').textContent='Every call failed. '+errs[0];b.disabled=false;return}
+const d=load();d.checks.push({t:Date.now(),rows});d.cfg={brand:$('#b').value,comps:$('#c').value,qs:$('#q').value};const saved=save(d);memOnly=!saved;if(!saved)MEM=d;
+show(d,sel,false);b.disabled=false;$('#st').textContent=(saved?'Saved. ':'Could not save in this browser. Export to keep it. ')+(errs.length?errs.length+' call(s) failed: '+errs[0]:'')};
+function rate(ch,ids){const r=ch.rows.filter(x=>!x.err&&(!ids||ids.includes(x.p)));return r.length?r.filter(x=>x.m).length/r.length:null}
+function show(d,sel,demo){const ch=d.checks,last=ch[ch.length-1],ids=[...new Set(ch.flatMap(c=>c.rows.map(r=>r.p)))],P=id=>PR.find(p=>p.id===id);
+const L=rate(last),Pr=ch.length>1?rate(ch[ch.length-2]):null;$('#k1').textContent=L==null?'–':Math.round(L*100)+'%';$('#k2').textContent=demo?ch.length+' (sample)':ch.length;$('#k3').textContent=Pr==null||L==null?'–':(L-Pr>=0?'+':'')+Math.round((L-Pr)*100)+' pts';
+const W=700,H=220,x0=40,x1=680,y0=190,y1=20;const X=i=>ch.length===1?(x0+x1)/2:x0+i*(x1-x0)/(ch.length-1),Y=v=>y0-v*(y0-y1);
+let s='';[0,.25,.5,.75,1].forEach(v=>{s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`});
+const dl=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});ch.forEach((c,i)=>{if(ch.length<8||i%Math.ceil(ch.length/7)===0)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${dl(c.t)}</text>`});
+const lines=[{id:'all',n:'All assistants',c:'#fff',w:3,f:c=>rate(c)},...ids.map(id=>({id,n:P(id).n,c:P(id).c,w:1.5,f:c=>rate(c,[id])}))];
+lines.forEach(l=>{const pts=ch.map((c,i)=>({i,v:l.f(c)})).filter(p=>p.v!=null);if(pts.length>1)s+=`<polyline fill="none" stroke="${l.c}" stroke-width="${l.w}" points="${pts.map(p=>X(p.i)+','+Y(p.v)).join(' ')}"/>`;pts.forEach(p=>s+=`<circle cx="${X(p.i)}" cy="${Y(p.v)}" r="${l.w>2?4:3}" fill="${l.c}"/>`)});
+$('#tr').innerHTML=s;$('#lgd').innerHTML=lines.map(l=>`<span><i style="background:${l.c}"></i>${esc(l.n)}</span>`).join('');
+const qs=[...new Set(last.rows.map(r=>r.q))];
+$('#gr').innerHTML='<tr><th>Question</th>'+ids.map(id=>'<th>'+esc(P(id).n.split(' ')[0])+'</th>').join('')+'</tr>'+qs.map(q=>'<tr><td>'+esc(q)+'</td>'+ids.map(id=>{const r=last.rows.find(x=>x.q===q&&x.p===id);return'<td>'+(!r?'–':r.err?'Error':r.m?'<span class="y">Named · #'+r.rank+'</span>':'<span class="n">Not named</span>')+'</td>'}).join('')+'</tr>').join('');
+const cc={};last.rows.filter(r=>!r.err).forEach(r=>r.c.forEach(c=>cc[c]=(cc[c]||0)+1));const tot=last.rows.filter(r=>!r.err).length,me=last.rows.filter(r=>!r.err&&r.m).length;
+const list=[['You',me,1],...Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[n,v,0])];
+$('#cm').innerHTML=list.map(([n,v,m])=>`<div class="rw${m?' me':''}"><span>${esc(n)}</span><div class="b"><i style="width:${tot?v/tot*100:0}%"></i></div><em>${tot?Math.round(v/tot*100):0}%</em></div>`).join('')+'<div class="dim" style="margin-top:8px">Share of answers in the latest check that name each brand.</div>';
+$('#out').hidden=false}
+$('#ex').onclick=()=>{const d=memOnly?MEM:load();const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='mention-radar-history.json';a.click();$('#hs').textContent='If nothing downloaded, your browser blocked it.'};
+$('#im').onclick=()=>$('#fi').click();
+$('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.checks))throw 0;save(d);if(d.cfg){$('#b').value=d.cfg.brand;$('#c').value=d.cfg.comps;$('#q').value=d.cfg.qs}$('#demo').checked=false;show(d,PR,false);$('#hs').textContent='Imported '+d.checks.length+' checks.'}catch(x){$('#hs').textContent='That file is not a valid history export.'}};
+$('#cl').onclick=()=>{if($('#cl').dataset.s!=='1'){$('#cl').dataset.s='1';$('#cl').textContent='Click again to confirm';setTimeout(()=>{$('#cl').dataset.s='';$('#cl').textContent='Clear saved history'},3000);return}try{localStorage.removeItem(KEY)}catch(e){}MEM={checks:[]};$('#out').hidden=true;$('#cl').dataset.s='';$('#cl').textContent='Clear saved history';$('#st').textContent='History cleared.'};
+(()=>{const d=load();if(d.cfg){$('#b').value=d.cfg.brand;$('#c').value=d.cfg.comps;$('#q').value=d.cfg.qs}if(d.checks.length){$('#demo').checked=false;show(d,PR,false);$('#st').textContent='Loaded '+d.checks.length+' saved checks.'}})();
+</script></body></html>
